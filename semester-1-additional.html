@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Semester 1 Project | Isaac Lynch</title>
+  <title>Cycloidal Gearbox | Isaac Lynch</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&family=Caveat:wght@500&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/site.css">
@@ -22,100 +22,134 @@
     </div>
   </nav>
 
-  <section class="p-hero" style="min-height:50vh">
-    <div class="wrap">
-      <a class="back" href="engineering.html#projects">&larr; All projects</a><br>
-      <span class="eyebrow">This semester</span>
-      <h1>Semester 1 Project</h1>
-      <p class="lead">Coming soon.</p>
-    </div>
-  </section>
-
-  <!-- ORIGINAL PAGE (hidden until the final draft) -- remove these comment markers to bring it back
   <header class="p-hero">
     <div class="wrap">
       <a class="back" href="engineering.html#projects">&larr; All projects</a><br>
-      <span class="eyebrow">This semester</span>
-      <h1><span class="todo">Project Name</span></h1>
-      <p class="lead"><span class="todo">One sentence: what the part is and what it's for.</span></p>
-      <div class="callout" style="margin-top:20px"><p style="margin:0">Still working on this one. Full write-up coming for the final draft.</p></div>
+      <span class="eyebrow">This semester &middot; Assignment 3</span>
+      <h1>Cycloidal Gearbox</h1>
+      <p class="lead">A compact 23:1 cycloidal gearbox for <i>FIRST</i> Robotics Competition robots, built from parts machined on the Tormach 1100MX mill and 8L lathe and printed on the Markforged Mark Two.</p>
       <div class="meta">
-        <span class="chip">Fusion</span>
-        <span class="chip"><span class="todo">Tormach 1100MX</span></span>
-        <span class="chip"><span class="todo">Material (e.g. 6061 aluminum)</span></span>
       </div>
     </div>
   </header>
 
   <main class="wrap">
 
-    
+    <!-- DESCRIPTION -->
     <section id="description" class="p-section">
-      <h2><small>01</small>Description</h2>
-      <p><span class="todo">What is this project? What was the goal or design challenge? What constraints did you have (size, material, time, tolerances)? Who or what is it for?</span></p>
-      <p><span class="todo">Describe the key features of the part: pockets, holes, contours, text engraving, etc.</span></p>
+      <h2>Description</h2>
+      <p>For Assignment 3 of Engineering Semester 1, I designed and built a 23:1 straddled cycloidal gearbox that fits a SplineXS motor shaft for <i>FIRST</i> Robotics Competition (FRC) robots. The gearbox is a 76.2 mm &times; 55 mm cylinder.</p>
+      <h3>How it works</h3>
+      <p>An eccentric input shaft drives two cycloidal discs mounted 180 degrees apart, which cancels out their wobble. Each disc has 23 lobes, one fewer than the 24 ring pins in the housing, so every input turn rolls each disc back by one lobe, giving the 23:1 reduction. Six output pins pass through oversized holes in the discs and turn the two output flanges.</p>
     </section>
 
-    
+    <!-- PHOTOS -->
     <section id="photos" class="p-section">
-      <h2><small>02</small>Photos</h2>
-      
+      <h2>Photos</h2>
       <div class="gallery">
-        
-        <figure><div class="ph">Finished part</div><figcaption>Finished part</figcaption></figure>
-        <figure><div class="ph">Part in the vise / on the machine</div><figcaption>Setup on the machine</figcaption></figure>
-        <figure><div class="ph">Me working at the machine</div><figcaption>Running the job</figcaption></figure>
+        <figure><img src="images/projects/cyc-flange-machined.jpg" alt="Aluminum output flange machined on the Tormach 1100MX"><figcaption>Output flange, machined on the 1100MX</figcaption></figure>
+        <figure><img src="images/projects/cyc-printed-parts.jpg" alt="Printed housing plate with its 6807 bearing, and the printed eccentric shaft"><figcaption>Housing plate with its 6807 bearing, and the eccentric shaft</figcaption></figure>
+        <figure><img src="images/projects/cyc-final.jpg" style="aspect-ratio:4/3;object-fit:contain" alt="Finished cycloidal gearbox"><figcaption style="text-align:center">The finished gearbox</figcaption></figure>
       </div>
     </section>
 
-    
+    <!-- 3D MODEL -->
     <section id="model" class="p-section">
-      <h2><small>03</small>The Fusion model</h2>
-      <div class="cad">
-        
-        <div class="ph wide">Fusion screenshot of the 3D model</div>
-        <div>
-          <p><span class="todo">Explain how you modeled it: sketches, extrudes, fillets, chamfers, etc. Mention any design changes you made to make it easier to machine.</span></p>
-          <p><span class="todo">Optional: add a second screenshot of the CAM toolpath simulation.</span></p>
-        </div>
+      <h2>The Fusion model</h2>
+      <p>I designed the gearbox in Fusion to fit inside a 3-inch cylinder so it would be compact enough for an FRC robot. Each 76.2 mm housing plate has a 47 mm pocket for a 6807 bearing, six bolt holes, and twenty-four 3.4 mm holes that let the &frac18;-inch ring pins spin freely.</p>
+      <p>Each 50 mm output flange has a 35 mm hub that rides in the 6807 bearing and a 21 mm pocket for a 6801 bearing. Twelve #8-32 holes on the hub mount a robot arm, and six 4.745 mm holes on the back hold the output pins.</p>
+      <p>The 55.3 mm eccentric shaft has a SplineXS bore for a Kraken X60 motor, 12 mm ends for the 6801 bearings, and two 17 mm journals offset by 0.69 mm. Each disc has a 23-lobe profile, a 26 mm bore for two 6803 bearings, and six holes sized to the output pin diameter plus twice the offset.</p>
+      <div class="gallery">
+        <figure><img class="screen" src="images/projects/cyc-assembly.png" alt="Fusion assembly of the cycloidal gearbox"><figcaption>Full assembly</figcaption></figure>
+        <figure><img class="screen" src="images/projects/cyc-flange-hub.png" alt="Output flange, hub side"><figcaption>Output flange, hub side</figcaption></figure>
+        <figure><img class="screen" src="images/projects/cyc-flange-pins.png" alt="Output flange, pin side"><figcaption>Output flange, pin side</figcaption></figure>
+        <figure><img class="screen" src="images/projects/cyc-shaft.png" alt="Eccentric shaft with SplineXS bore"><figcaption>Eccentric shaft</figcaption></figure>
+        <figure><img class="screen" src="images/projects/cyc-disc.png" alt="Cycloidal disc with 23 lobes"><figcaption>Cycloidal disc</figcaption></figure>
+        <figure><img class="screen" src="images/projects/cyc-disc-drawing.png" alt="Drawing of the cycloidal disc with dimensions"><figcaption>Cycloidal disc drawing</figcaption></figure>
       </div>
     </section>
 
-    
+    <!-- MACHINING -->
     <section id="machining" class="p-section">
-      <h2><small>04</small>Machining Process</h2>
-      <p><strong>Machine:</strong> <span class="todo">Tormach 1100MX mill or 24R router</span><br><strong>Work holding:</strong> <span class="todo">e.g. vise, soft jaws, fixture plate</span><br><strong>Material:</strong> <span class="todo">material &amp; stock size</span></p>
+      <h2>Machining Process</h2>
+      <p><strong>Machines:</strong> Tormach 1100MX mill (flanges), Tormach 8L lathe (eccentric shaft), Markforged Mark Two (housing plates and discs)<br><strong>Work holding:</strong> 3-jaw chuck on parallels (mill); 5C collet and 3-jaw chuck with an eccentric sleeve (lathe)<br><strong>Material:</strong> 7075 aluminum (flanges), 1-inch aluminum bar (shaft), Onyx (printed parts)</p>
+
+      <h3>CAM: output flanges</h3>
+      <p>I modeled the stock as a 2&frac14;-inch diameter, 25 mm long aluminum cylinder and split the CAM into two setups. In the first, a 2-inch face mill (tool 3) faced the stock, and 2D Adaptive Clearing and Contour passes with a &frac14;-inch flat end mill (tool 1) roughed and finished the 35 mm hub and 21 mm bearing pocket. A longer &frac14;-inch end mill (tool 5) cut the 19 mm bore through the part, a #29 drill (tool 29) peck-drilled the twelve #8-32 holes, and a 90-degree chamfer mill (tool 9) chamfered the hub.</p>
+      <p>For the second setup, I flipped the part and probed the through bore so both setups shared the same origin. Tool 1 cleared the extra stock, tool 3 faced the part to thickness, and tool 1 cut the 21 mm counterbore and the 50 mm outer diameter. A bull-nose end mill (tool 14) milled the six output pin holes, and tool 9 chamfered the outer edge.</p>
+      <div class="gallery" style="margin-bottom:32px">
+        <figure><img class="screen" src="images/projects/cyc-cam-flange-1.png" alt="CAM setup 1 for the output flange, hub side"><figcaption>Setup 1 (hub side): Face, Adaptive, Contour, Drill, and Chamfer toolpaths</figcaption></figure>
+        <figure><img class="screen" src="images/projects/cyc-cam-flange-2.png" alt="CAM setup 2 for the output flange, pin side"><figcaption>Setup 2 (pin side): Face, Adaptive, Contour, and Chamfer toolpaths</figcaption></figure>
+      </div>
+
+      <h3>CAM: eccentric shaft</h3>
+      <p>I modeled the stock as a 1-inch diameter, 80 mm long aluminum bar with the origin at the front center. After facing, Profile Roughing and Finishing passes with a right-hand DCMT turning tool (tool 1) turned the 12 mm ends, the 14 mm shoulders, and the center section. A 1/16-inch parting tool (tool 2) grooved the back end and parted the shaft off the stock.</p>
+      <p>Two more setups turned the 17 mm journals: each offset the turning axis 0.69 mm, in opposite directions, with an eccentric sleeve in the 3-jaw chuck so each journal turned around its own center. Finally, I faced the parted end to the final 55.3 mm length.</p>
+      <div class="gallery" style="margin-bottom:32px">
+        <figure><img class="screen" src="images/projects/cyc-cam-shaft.png" alt="Lathe CAM toolpaths for the eccentric shaft"><figcaption>Profile and groove toolpaths for the eccentric shaft</figcaption></figure>
+      </div>
 
       <h3>Tools I used and why</h3>
+      <p><strong>Tormach 1100MX mill (output flanges)</strong></p>
       <div class="table-scroll">
         <table class="tools">
-          <thead><tr><th>Tool #</th><th>Bit</th><th>Operation</th><th>Why this bit</th></tr></thead>
+          <thead><tr><th>Tool #</th><th>Bit</th><th>Dimensions</th><th>Operation</th><th>What it did</th></tr></thead>
           <tbody>
-            <tr><td>T1</td><td><span class="todo">e.g. 2" face mill</span></td><td>Facing</td><td><span class="todo">Flattens the top of the stock to a clean surface.</span></td></tr>
-            <tr><td>T2</td><td><span class="todo">e.g. 1/2" flat end mill</span></td><td>Roughing / adaptive clearing</td><td><span class="todo">Removes most of the material quickly.</span></td></tr>
-            <tr><td>T3</td><td><span class="todo">e.g. 1/4" flat end mill</span></td><td>Finishing / contour</td><td><span class="todo">Gets into tighter corners for an accurate final shape.</span></td></tr>
-            <tr><td>T4</td><td><span class="todo">e.g. spot drill / drill</span></td><td>Holes</td><td><span class="todo">Spot drill locates the hole so the drill doesn't wander.</span></td></tr>
-            <tr><td>T5</td><td><span class="todo">e.g. chamfer mill</span></td><td>Chamfer / deburr edges</td><td><span class="todo">Breaks sharp edges for a clean, safe finish.</span></td></tr>
+            <tr><td>T3</td><td>Face mill</td><td>2&Prime; diameter, 0.031&Prime; corner radius, 0.6&Prime; flute length, 4&Prime; overall length</td><td>Face (both setups)</td><td>Faced the stock and brought the flange to its final thickness.</td></tr>
+            <tr><td>T1</td><td>Flat end mill</td><td>0.25&Prime; diameter, 0.75&Prime; flute length, 2.5&Prime; overall length, 3 flutes</td><td>2D Adaptive Clearing and Contour</td><td>Roughed and finished the hub, bearing pocket, counterbore, and outer diameter.</td></tr>
+            <tr><td>T5</td><td>Flat end mill (long)</td><td>0.25&Prime; diameter, 1.25&Prime; flute length, 3&Prime; overall length, 3 flutes</td><td>2D Contour</td><td>Its longer flutes cut the 19 mm bore all the way through the part.</td></tr>
+            <tr><td>T29</td><td>#29 drill</td><td>0.136&Prime; diameter, 118&deg; point, 0.5&Prime; flute length, 1.75&Prime; overall length</td><td>Peck drill</td><td>Drilled the twelve #8-32 holes on the hub.</td></tr>
+            <tr><td>T14</td><td>Bull-nose end mill</td><td>0.0625&Prime; diameter, 0.004&Prime; corner radius, 0.25&Prime; flute length, 2&Prime; overall length, 3 flutes</td><td>2D Contour</td><td>Milled the six 4.745 mm output pin holes.</td></tr>
+            <tr><td>T9</td><td>90&deg; chamfer mill</td><td>0.25&Prime; diameter, 0.8&Prime; flute length, 2.6&Prime; overall length, 2 flutes</td><td>2D Chamfer</td><td>Chamfered the edge of the hub and the outer edge of the flange.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:24px"><strong>Tormach 8L lathe (eccentric shaft)</strong></p>
+      <div class="table-scroll">
+        <table class="tools">
+          <thead><tr><th>Tool #</th><th>Bit</th><th>Dimensions</th><th>Operation</th><th>What it did</th></tr></thead>
+          <tbody>
+            <tr><td>T1</td><td>Right-hand turning tool (DCMT 21.51)</td><td>55&deg; diamond insert, 0.0156&Prime; corner radius</td><td>Profile Roughing and Finishing</td><td>Turned the 12 mm ends, 14 mm shoulders, and center section.</td></tr>
+            <tr><td>T2</td><td>Parting tool</td><td>0.0625&Prime; (1/16&Prime;) width, 0.004&Prime; corner radius</td><td>Groove Roughing and Finishing, Part</td><td>Cut the back end of the shaft and parted it off the stock.</td></tr>
           </tbody>
         </table>
       </div>
 
-      <h3 style="margin-top:36px">Steps</h3>
-      <ol class="steps">
-        <li><span class="todo">Designed the part in Fusion.</span></li>
-        <li><span class="todo">Set up CAM: stock, origin (WCS), tools, and toolpaths; ran the simulation.</span></li>
-        <li><span class="todo">Posted the G-code and loaded it on the machine.</span></li>
-        <li><span class="todo">Clamped the stock, set the work offset and tool lengths.</span></li>
-        <li><span class="todo">Ran operations; flipped the part for side 2 if needed.</span></li>
-        <li><span class="todo">Deburred and measured with calipers.</span></li>
-      </ol>
+      <h3 style="margin-top:36px">Cutting</h3>
+      <p>I cut the eccentric shaft first on the 8L lathe, holding the stock in a 5C collet for the first setup and in the 3-jaw chuck with the eccentric sleeve for the offset journals. Then I cut both output flanges on the 1100MX, holding each setup in a 3-jaw chuck on parallels.</p>
+
+      <h3>3D printing and assembly</h3>
+      <p>I printed the housing plates, the cycloidal discs, and the eccentric shaft used in the final assembly in Onyx on the Markforged Mark Two.</p>
+      <p>To assemble the gearbox, I pressed a 6807 bearing into each housing plate, a 6801 bearing into each flange, and two 6803 bearings into each disc. I slid the discs onto the eccentric shaft from each end, tapped the steel dowel output pins into one flange, passed them through both discs, and pressed on the second flange. Finally, I greased the 24 ring pins in the back plate, set the flange, disc, and shaft assembly inside, and closed it with the front plate.</p>
+      <div class="gallery">
+        <figure><img src="images/projects/cyc-inner-assembly.jpg" alt="Flanges, discs, and eccentric shaft assembled"><figcaption>Flanges, discs, and shaft assembled</figcaption></figure>
+        <figure><img src="images/projects/cyc-final.jpg" style="aspect-ratio:4/3;object-fit:contain" alt="Fully assembled cycloidal gearbox"><figcaption style="text-align:center">The fully assembled gearbox</figcaption></figure>
+      </div>
     </section>
 
-    
+    <!-- COST -->
+    <section id="cost" class="p-section">
+      <h2>Cost Estimate</h2>
+      <p>In a batch of 10, the CNC setups and print slicing only happen once and materials can be bought in bulk, so each gearbox costs about $226. Making just one would cost about $330 because of extra bearings and stock.</p>
+      <div class="table-scroll">
+        <table class="tools">
+          <thead><tr><th>Item</th><th>Details</th><th>Cost per gearbox</th></tr></thead>
+          <tbody>
+            <tr><td>Materials</td><td>Onyx filament $26, 7075 aluminum $12, bearings $31, pins $11</td><td>$80</td></tr>
+            <tr><td>Machine time and assembly</td><td>3 hours on the 1100MX plus assembly, at $40 per hour</td><td>$120</td></tr>
+            <tr><td>3D printing</td><td>13 hours on the Markforged, at $2 per hour for wear and power</td><td>$26</td></tr>
+            <tr><td><strong>Total</strong></td><td>Batch of 10</td><td><strong>$226</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- FINAL THOUGHTS -->
     <section id="thoughts" class="p-section">
-      <h2><small>05</small>Final Thoughts</h2>
+      <h2>Final Thoughts</h2>
       <div class="callout">
-        <p><span class="todo">What skills did you build? (CAD, CAM, machine setup, measuring, problem solving.) What are you most proud of about the finished part? How will you use what you learned on the next project?</span></p>
+        <p>Before machining, I printed a prototype on the Bambu Lab H2D to confirm every clearance. Nothing broke during machining, and the gearbox assembled smoothly once all the parts were finished.</p>
+        <p>This project taught me to plan multi-setup parts on both the mill and the lathe, from calibrating the probe so two setups line up to turning offset journals with an eccentric sleeve.</p>
       </div>
       <div class="pager">
         <a class="btn" href="engineering.html#projects">&larr; All projects</a>
@@ -124,8 +158,6 @@
     </section>
 
   </main>
-
-  -->
 
   <footer>
     <div class="wrap">

@@ -22,100 +22,83 @@
     </div>
   </nav>
 
-  <section class="p-hero" style="min-height:50vh">
-    <div class="wrap">
-      <a class="back" href="engineering.html#projects">&larr; All projects</a><br>
-      <span class="eyebrow">This semester</span>
-      <h1>Titan 2M</h1>
-      <p class="lead">Coming soon.</p>
-    </div>
-  </section>
-
-  <!-- ORIGINAL PAGE (hidden until the final draft) -- remove these comment markers to bring it back
   <header class="p-hero">
     <div class="wrap">
       <a class="back" href="engineering.html#projects">&larr; All projects</a><br>
-      <span class="eyebrow">This semester</span>
+      <span class="eyebrow">This semester &middot; Assignment 1</span>
       <h1>Titan 2M</h1>
-      <p class="lead"><span class="todo">One sentence: what the part is and what it's for.</span></p>
-      <div class="callout" style="margin-top:20px"><p style="margin:0">Still working on this one. Full write-up coming for the final draft.</p></div>
+      <p class="lead">A two-sided 6061 aluminum part from Titans of CNC Academy, designed in Fusion and machined on the Tormach 1100MX mill.</p>
       <div class="meta">
-        <span class="chip">Fusion</span>
-        <span class="chip"><span class="todo">Tormach 1100MX</span></span>
-        <span class="chip"><span class="todo">Material (e.g. 6061 aluminum)</span></span>
       </div>
     </div>
   </header>
 
   <main class="wrap">
 
-    
+    <!-- DESCRIPTION -->
     <section id="description" class="p-section">
-      <h2><small>01</small>Description</h2>
-      <p><span class="todo">What is this project? What was the goal or design challenge? What constraints did you have (size, material, time, tolerances)? Who or what is it for?</span></p>
-      <p><span class="todo">Describe the key features of the part: pockets, holes, contours, text engraving, etc.</span></p>
+      <h2>Description</h2>
+      <p>For Assignment 1 of Engineering Semester 1, I made the Titan 2M, a CNC milling project from Titans of CNC Academy. It measures 5 inches long, 1.95 inches wide, and 0.75 inches tall, with six 1/4-20 bolt holes, chamfers on every edge, and my name engraved on the back.</p>
+      <h3>Stock</h3>
+      <p>To begin, I used the cold saw to cut a 2 &times; 1-inch bar of 6061 aluminum to just over 5 inches long.</p>
     </section>
 
-    
+    <!-- PHOTOS -->
     <section id="photos" class="p-section">
-      <h2><small>02</small>Photos</h2>
-      
+      <h2>Photos</h2>
       <div class="gallery">
-        
-        <figure><img src="images/projects/titan-2m.jpg" alt="Titan 2M finished part"><figcaption>Finished part</figcaption></figure>
-        <figure><div class="ph">Part in the vise / on the machine</div><figcaption>Setup on the machine</figcaption></figure>
-        <figure><div class="ph">Me working at the machine</div><figcaption>Running the job</figcaption></figure>
+        <figure><img src="images/projects/titan-2m.jpg" alt="Finished Titan 2M aluminum part"><figcaption>The finished Titan 2M</figcaption></figure>
       </div>
     </section>
 
-    
+    <!-- 3D MODEL -->
     <section id="model" class="p-section">
-      <h2><small>03</small>The Fusion model</h2>
+      <h2>The Fusion model</h2>
       <div class="cad">
-        
-        <div class="ph wide">Fusion screenshot of the 3D model</div>
+        <figure style="margin:0"><img class="cad-img" src="images/projects/titan-cad.png" alt="Fusion 3D model of the Titan 2M"><figcaption style="font-size:.9rem;color:var(--gray);margin-top:6px">3D model of the Titan 2M in Fusion</figcaption></figure>
         <div>
-          <p><span class="todo">Explain how you modeled it: sketches, extrudes, fillets, chamfers, etc. Mention any design changes you made to make it easier to machine.</span></p>
-          <p><span class="todo">Optional: add a second screenshot of the CAM toolpath simulation.</span></p>
+          <p>I sketched the outline of the Titan in Fusion and extruded it into a 3D body. I then added the six 1/4-20 holes on the top face, chamfered the edges, and engraved my name and class on the back in 0.4-inch Arial text.</p>
         </div>
       </div>
     </section>
 
-    
+    <!-- MACHINING -->
     <section id="machining" class="p-section">
-      <h2><small>04</small>Machining Process</h2>
-      <p><strong>Machine:</strong> <span class="todo">Tormach 1100MX mill or 24R router</span><br><strong>Work holding:</strong> <span class="todo">e.g. vise, soft jaws, fixture plate</span><br><strong>Material:</strong> <span class="todo">material &amp; stock size</span></p>
+      <h2>Machining Process</h2>
+      <p><strong>Machine:</strong> Tormach 1100MX mill<br><strong>Work holding:</strong> Vise<br><strong>Material:</strong> 6061 aluminum, 2&Prime; &times; 1&Prime; bar cut to just over 5&Prime;</p>
+
+      <h3>CAM</h3>
+      <p>In the Manufacturing workspace, I modeled the stock to match my cut bar and set the origin at the center of the model. I left 0.02 inches on top for facing and 0.25 inches on the bottom for the vise to grip.</p>
+      <p>For the top side, I faced off 0.02 inches with a 2-inch face mill (tool 3), then cut the top profile with 2D Adaptive Clearing and Contour passes using a flat end mill (tool 5). Next, I drilled the six 1/4-20 holes with a #7 drill (tool 41) and chamfered the top edges with a 90-degree chamfer mill (tool 9).</p>
+      <p>For the bottom side, I moved the origin to the other side of the stock and flipped the Z-axis. A 0.75-inch MiniShear end mill (tool 6) removed the 0.25 inches of stock the vise had held, and tool 3 faced off the last 0.02 inches. Finally, tool 9 chamfered the bottom edges and engraved my name.</p>
+      <div class="cam-shots">
+        <figure><img src="images/projects/titan-cam-top.png" alt="CAM setup for the top side of the Titan 2M"><figcaption>Setup 1 (top): Face, Adaptive, Contour, Drill, and Chamfer toolpaths</figcaption></figure>
+        <figure><img src="images/projects/titan-cam-bottom.png" alt="CAM setup for the bottom side of the Titan 2M"><figcaption>Setup 2 (bottom): Face, Adaptive, and Chamfer toolpaths</figcaption></figure>
+      </div>
 
       <h3>Tools I used and why</h3>
       <div class="table-scroll">
         <table class="tools">
-          <thead><tr><th>Tool #</th><th>Bit</th><th>Operation</th><th>Why this bit</th></tr></thead>
+          <thead><tr><th>Tool #</th><th>Bit</th><th>Dimensions</th><th>Operation</th><th>What it did</th></tr></thead>
           <tbody>
-            <tr><td>T1</td><td><span class="todo">e.g. 2" face mill</span></td><td>Facing</td><td><span class="todo">Flattens the top of the stock to a clean surface.</span></td></tr>
-            <tr><td>T2</td><td><span class="todo">e.g. 1/2" flat end mill</span></td><td>Roughing / adaptive clearing</td><td><span class="todo">Removes most of the material quickly.</span></td></tr>
-            <tr><td>T3</td><td><span class="todo">e.g. 1/4" flat end mill</span></td><td>Finishing / contour</td><td><span class="todo">Gets into tighter corners for an accurate final shape.</span></td></tr>
-            <tr><td>T4</td><td><span class="todo">e.g. spot drill / drill</span></td><td>Holes</td><td><span class="todo">Spot drill locates the hole so the drill doesn't wander.</span></td></tr>
-            <tr><td>T5</td><td><span class="todo">e.g. chamfer mill</span></td><td>Chamfer / deburr edges</td><td><span class="todo">Breaks sharp edges for a clean, safe finish.</span></td></tr>
+            <tr><td>T3</td><td>Face mill</td><td>2&Prime; diameter, 0.031&Prime; corner radius, 0.6&Prime; flute length, 4&Prime; overall length</td><td>Face (both sides)</td><td>Faced 0.02 inches off the top and bottom for flat, clean surfaces.</td></tr>
+            <tr><td>T5</td><td>Flat end mill</td><td>0.25&Prime; diameter, 1.25&Prime; flute length, 3&Prime; overall length, 3 flutes</td><td>2D Adaptive Clearing and Contour (top)</td><td>Roughed and finished the full profile of the top side.</td></tr>
+            <tr><td>T41</td><td>#7 drill</td><td>0.201&Prime; diameter, 118&deg; point, 1.1875&Prime; flute length, 2.24&Prime; overall length</td><td>Drill (top)</td><td>Drilled the six 1/4-20 holes.</td></tr>
+            <tr><td>T9</td><td>90&deg; chamfer mill</td><td>0.25&Prime; diameter, 0.8&Prime; flute length, 2.6&Prime; overall length, 2 flutes</td><td>2D Chamfer and Engrave (both sides)</td><td>Chamfered every edge and engraved my name on the back.</td></tr>
+            <tr><td>T6</td><td>MiniShear end mill</td><td>0.75&Prime; diameter, 0.35&Prime; flute length, 3&Prime; overall length, 2 flutes</td><td>2D Adaptive Clearing (bottom)</td><td>Quickly removed the 0.25 inches of extra stock from the bottom.</td></tr>
           </tbody>
         </table>
       </div>
 
-      <h3 style="margin-top:36px">Steps</h3>
-      <ol class="steps">
-        <li><span class="todo">Designed the part in Fusion.</span></li>
-        <li><span class="todo">Set up CAM: stock, origin (WCS), tools, and toolpaths; ran the simulation.</span></li>
-        <li><span class="todo">Posted the G-code and loaded it on the machine.</span></li>
-        <li><span class="todo">Clamped the stock, set the work offset and tool lengths.</span></li>
-        <li><span class="todo">Ran operations; flipped the part for side 2 if needed.</span></li>
-        <li><span class="todo">Deburred and measured with calipers.</span></li>
-      </ol>
+      <h3 style="margin-top:36px">Milling</h3>
+      <p>I post-processed the G-code and loaded it into the Tormach 1100MX. After clamping the stock in the vise and probing its center and top height, I machined the top side. Then I flipped the part, re-probed, and machined the bottom side.</p>
     </section>
 
-    
+    <!-- FINAL THOUGHTS -->
     <section id="thoughts" class="p-section">
-      <h2><small>05</small>Final Thoughts</h2>
+      <h2>Final Thoughts</h2>
       <div class="callout">
-        <p><span class="todo">What skills did you build? (CAD, CAM, machine setup, measuring, problem solving.) What are you most proud of about the finished part? How will you use what you learned on the next project?</span></p>
+        <p>Both setups ran smoothly from start to finish, and nothing broke during machining. This project taught me the full two-sided workflow on the 1100MX: planning stock allowances in Fusion, flipping the origin for the second setup, and re-probing after flipping the part.</p>
       </div>
       <div class="pager">
         <a class="btn" href="engineering.html#projects">&larr; All projects</a>
@@ -124,8 +107,6 @@
     </section>
 
   </main>
-
-  -->
 
   <footer>
     <div class="wrap">
