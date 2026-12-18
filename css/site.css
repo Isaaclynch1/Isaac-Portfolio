@@ -264,3 +264,7 @@ footer a:first-child { margin-left: 0; }
 .robot-card .more { font-weight: 600; color: var(--blue); }
 .robot-card:hover h3 { color: var(--blue); }
 @media (max-width: 760px) { .robot-cards { grid-template-columns: 1fr; } }
+
+/* center photo captions under side-by-side photos */
+.pair figure { text-align: center; }
+.pair img { margin-left: auto; margin-right: auto; }

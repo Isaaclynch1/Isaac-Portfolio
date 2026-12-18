@@ -6,7 +6,7 @@
   <title>Leviathan | Isaac Lynch</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&family=Caveat:wght@500&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/site.css?v=2">
+  <link rel="stylesheet" href="css/site.css?v=3">
 </head>
 <body>
 
@@ -27,7 +27,7 @@
       <a class="back" href="engineering.html#beyond">&larr; FRC Robotics: BreakerBots</a><br>
       <span class="eyebrow">2025 &middot; REEFSCAPE &middot; My first season with BreakerBots</span>
       <h1>Leviathan</h1>
-      <p class="lead">FRC Team 5104's 2025 robot. It can score on all four levels of the reef fully autonomously, from anywhere on the field, at any time.</p>
+      <p class="lead">Leviathan was our 2025 robot for the REEFSCAPE game and the first robot I worked on with BreakerBots. It uses a 3-stage elevator and a wrist to score coral on all 4 levels of the reef, and its 5 cameras let it do most of that on its own. It won the Innovation in Control Award at the 2025 Contra Costa Regional.</p>
     </div>
   </header>
 
@@ -36,8 +36,7 @@
     <!-- DESCRIPTION -->
     <section id="description" class="p-section">
       <h2>Description</h2>
-      <p>I joined BreakerBots out of a passion for engineering. I've loved building with Legos since I was little, and I've always wanted to figure out how things work. I chose the software side because I love programming and making things move.</p>
-      <p>Leviathan was my first robot with the team, and it represents years of research, development, and hard work. Between its 4 localization cameras, ZED stereo camera, and 5 coprocessors, Leviathan can run almost entirely without human input, even during teleop.</p>
+      <p>Between its 4 localization cameras, ZED stereo camera, and 5 coprocessors, Leviathan can run almost entirely without human input, even during teleop.</p>
       <h3>My role</h3>
       <p>In my first year, I helped program Leviathan's autonomous paths. They can score 1, 2, 3, or 4 coral and start from any of 7 preset locations.</p>
     </section>
@@ -63,17 +62,17 @@
       <p>A semi-passive funnel that centers coral from the intake and turns it 90 degrees, using the flex of its own frame and walls to redirect it. A chain of compliant wheels at the bottom, driven by a Kraken X44, moves the coral along.</p>
 
       <h3>Elevator</h3>
-      <p>A custom 3-stage cascade elevator driven by 2 Kraken X60 motors that extends up to 80 inches in under a second. A pair of constant-force springs counterbalances the carriage, so the motors only drive about 8 lb. Partly driven by fully 3D-printed gears, it was designed so the end effector can pass through the elevator's frame to carry coral from the indexer to the scoring positions.</p>
+      <p>A custom 3-stage cascade elevator driven by 2 Kraken X60 motors that extends up to 80 inches in under a second. A pair of constant-force springs counterbalances the carriage, so the motors only drive about 8 lb. Some of its gears are fully 3D-printed, and it was designed so the end effector can pass through the elevator's frame to carry coral from the indexer to the scoring positions.</p>
 
       <h3>End effector</h3>
-      <p><strong>Finger:</strong> a thin polycarbonate extension surrounded by compliant wheels that grips coral from the inside. It uses a Minion motor, partly 3D-printed gears, and diffuse reflective sensors to detect coral, and it can also remove algae from the reef.</p>
-      <p><strong>Wrist:</strong> sets the end effector's pitch with a Minion motor, a custom tensioned chain drive, and 3D-printed chevron gears. It fits in less than 7 inches of space and still moves more than 270 degrees, with both speed and accuracy.</p>
+      <p><strong>Finger:</strong> a thin polycarbonate extension surrounded by compliant wheels that grips coral from the inside. A Minion motor drives it through partly 3D-printed gears, and diffuse reflective sensors detect coral. It can also remove algae from the reef.</p>
+      <p><strong>Wrist:</strong> sets the end effector's pitch with a Minion motor, a custom tensioned chain drive, and 3D-printed chevron gears. It fits in less than 7 inches of space and still moves more than 270 degrees.</p>
 
       <h3>Climb</h3>
-      <p>Designed from the ground up by 5104 over many iterations. A polycarbonate grappling hook is driven by a winch and a spring. As the winch unspools, spring tension swings the hook's arm out and releases a lock that extends a &ldquo;foot.&rdquo; Leviathan uses its momentum to hook the Cage bars and plant its foot on the Cage floor, then re-spools the winch and uses the foot as a lever to climb.</p>
+      <p>Our team designed the climb from scratch over many versions. A polycarbonate grappling hook is driven by a winch and a spring. As the winch unspools, spring tension swings the hook's arm out and releases a lock that extends a &ldquo;foot.&rdquo; Leviathan uses its momentum to hook the Cage bars and plant its foot on the Cage floor, then re-spools the winch and uses the foot as a lever to climb.</p>
 
       <h3>Vision</h3>
-      <p>Four Thrifycam global-shutter cameras connect to four Orange Pi 5 Pro coprocessors. Their data feeds a real-time SLAM localizer on an NVIDIA Jetson, which also runs a custom CUDA-accelerated stereo-depth pipeline on a ZED 2i camera to track game pieces in true 3D.</p>
+      <p>4 Thrifycam global-shutter cameras connect to 4 Orange Pi 5 Pro coprocessors. Their data feeds a real-time SLAM localizer on an NVIDIA Jetson, which also runs a custom CUDA-accelerated stereo-depth pipeline on a ZED 2i camera to track game pieces in 3D.</p>
     </section>
 
     <!-- AUTOMATION -->
