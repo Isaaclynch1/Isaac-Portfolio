@@ -251,3 +251,16 @@ footer a:first-child { margin-left: 0; }
 /* winter break photo a little larger */
 .hero .wrap.hero-3 { grid-template-columns: 450px minmax(0, 534px) 390px; }
 .hero-3 .polaroid:not(.polaroid-left) { max-width: 390px; width: 100%; }
+
+/* FRC robots grouped under the BreakerBots header */
+.frc-group { border-top: 1px solid var(--rule); padding-bottom: 32px; }
+.frc-group > .project-row { border-top: none; }
+.frc-sub { font-size: .9rem; text-transform: uppercase; letter-spacing: .1em; color: var(--blue); margin: 0 0 14px; }
+.robot-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.robot-card { display: block; text-decoration: none; color: inherit; background: var(--white); border: 1px solid var(--rule); padding: 16px; }
+.robot-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: var(--paper); display: block; margin-bottom: 12px; }
+.robot-card .kicker { font-size: .9rem; color: var(--gray); }
+.robot-card h3 { font-size: 1.4rem; margin: 4px 0 8px; }
+.robot-card .more { font-weight: 600; color: var(--blue); }
+.robot-card:hover h3 { color: var(--blue); }
+@media (max-width: 760px) { .robot-cards { grid-template-columns: 1fr; } }

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leviathan | Isaac Lynch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&family=Caveat:wght@500&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="wrap">
+      <a class="brand" href="index.html">Isaac Lynch</a>
+      <button class="nav-toggle" aria-label="Menu" onclick="document.getElementById('menu').classList.toggle('open')">Menu</button>
+      <ul id="menu">
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="engineering.html">Engineering</a></li>
+        <li><a href="index.html#blog">Blogs</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="p-hero">
+    <div class="wrap">
+      <a class="back" href="engineering.html#beyond">&larr; FRC Robotics: BreakerBots</a><br>
+      <span class="eyebrow">2025 &middot; REEFSCAPE &middot; My first season with BreakerBots</span>
+      <h1>Leviathan</h1>
+      <p class="lead">FRC Team 5104's 2025 robot. It can score on all four levels of the reef fully autonomously, from anywhere on the field, at any time.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- DESCRIPTION -->
+    <section id="description" class="p-section">
+      <h2>Description</h2>
+      <p>I joined BreakerBots out of a passion for engineering. I've loved building with Legos since I was little, and I've always wanted to figure out how things work. I chose the software side because I love programming and making things move.</p>
+      <p>Leviathan was my first robot with the team, and it represents years of research, development, and hard work. Between its 4 localization cameras, ZED stereo camera, and 5 coprocessors, Leviathan can run almost entirely without human input, even during teleop.</p>
+      <h3>My role</h3>
+      <p>In my first year, I helped program Leviathan's autonomous paths. They can score 1, 2, 3, or 4 coral and start from any of 7 preset locations.</p>
+    </section>
+
+    <!-- PHOTOS -->
+    <section id="photos" class="p-section">
+      <h2>Photos</h2>
+      <div class="pair">
+        <figure><img src="images/robotics/leviathan.jpg" alt="Leviathan, the 2025 BreakerBots robot"><figcaption>Leviathan, with its 3-stage elevator</figcaption></figure>
+        <figure><img src="images/robotics/leviathan-buttonboard.jpg" alt="Custom 5104 button board used to drive Leviathan"><figcaption>The custom button board the drive team used to control Leviathan</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- SPECS -->
+    <section id="specs" class="p-section">
+      <h2>Tech Specs</h2>
+      <p><strong>Size:</strong> 28 &times; 28 &times; 36 in<br><strong>Weight:</strong> 113.6 lb</p>
+
+      <h3>Intake</h3>
+      <p>An over-the-bumper ground intake with rubber-wrapped carbon-fiber rollers and compliant wheels. It orients coral automatically, then uses a 12 kHz hardware-interrupt beam break to either pass the coral to the indexer or hold it in place. Coral held in the intake can be scored in L1.</p>
+
+      <h3>Indexer</h3>
+      <p>A semi-passive funnel that centers coral from the intake and turns it 90 degrees, using the flex of its own frame and walls to redirect it. A chain of compliant wheels at the bottom, driven by a Kraken X44, moves the coral along.</p>
+
+      <h3>Elevator</h3>
+      <p>A custom 3-stage cascade elevator driven by 2 Kraken X60 motors that extends up to 80 inches in under a second. A pair of constant-force springs counterbalances the carriage, so the motors only drive about 8 lb. Partly driven by fully 3D-printed gears, it was designed so the end effector can pass through the elevator's frame to carry coral from the indexer to the scoring positions.</p>
+
+      <h3>End effector</h3>
+      <p><strong>Finger:</strong> a thin polycarbonate extension surrounded by compliant wheels that grips coral from the inside. It uses a Minion motor, partly 3D-printed gears, and diffuse reflective sensors to detect coral, and it can also remove algae from the reef.</p>
+      <p><strong>Wrist:</strong> sets the end effector's pitch with a Minion motor, a custom tensioned chain drive, and 3D-printed chevron gears. It fits in less than 7 inches of space and still moves more than 270 degrees, with both speed and accuracy.</p>
+
+      <h3>Climb</h3>
+      <p>Designed from the ground up by 5104 over many iterations. A polycarbonate grappling hook is driven by a winch and a spring. As the winch unspools, spring tension swings the hook's arm out and releases a lock that extends a &ldquo;foot.&rdquo; Leviathan uses its momentum to hook the Cage bars and plant its foot on the Cage floor, then re-spools the winch and uses the foot as a lever to climb.</p>
+
+      <h3>Vision</h3>
+      <p>Four Thrifycam global-shutter cameras connect to four Orange Pi 5 Pro coprocessors. Their data feeds a real-time SLAM localizer on an NVIDIA Jetson, which also runs a custom CUDA-accelerated stereo-depth pipeline on a ZED 2i camera to track game pieces in true 3D.</p>
+    </section>
+
+    <!-- AUTOMATION -->
+    <section id="automation" class="p-section">
+      <h2>Automation</h2>
+      <h3>Scoring</h3>
+      <p>With one button press, Leviathan scores on any reef node on its own. It decides which scoring location is best and navigates around obstacles when it needs to.</p>
+      <h3>Intaking</h3>
+      <p>Leviathan has one-button intaking from both the human player station and the ground. On the ground, its stereo-depth camera finds coral in 3D, works out which way each one is facing, picks the best one, and plans and drives its own path to pick it up, with no driver input.</p>
+      <h3>Driving</h3>
+      <p>Even when a driver is in control, Leviathan automatically decides which direction to face based on its own state and the state of the game. This lowers the driver's workload while making scoring and intaking easier.</p>
+      <h3>Climb</h3>
+      <p>A fully automated climb sequence lines up and climbs on its own. Like every automation on Leviathan, it can also run semi-autonomously or manually.</p>
+    </section>
+
+    <!-- AWARD -->
+    <section id="thoughts" class="p-section">
+      <h2>Award</h2>
+      <div class="callout">
+        <p>Leviathan won the <strong>Innovation in Control Award</strong>, sponsored by nVent, at the 2025 Contra Costa Regional.</p>
+      </div>
+      <div class="pager">
+        <a class="btn" href="engineering.html#beyond">&larr; FRC Robotics</a>
+        <a class="btn" href="nausicaa.html">Next: Nausicaa &rarr;</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>Isaac Lynch, 2026</span>
+      <span><a href="index.html#about">About</a><a href="engineering.html">Engineering</a><a href="index.html#blog">Blogs</a></span>
+    </div>
+  </footer>
+
+</body>
+</html>

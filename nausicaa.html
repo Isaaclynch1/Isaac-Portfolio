@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nausicaa | Isaac Lynch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&family=Caveat:wght@500&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="wrap">
+      <a class="brand" href="index.html">Isaac Lynch</a>
+      <button class="nav-toggle" aria-label="Menu" onclick="document.getElementById('menu').classList.toggle('open')">Menu</button>
+      <ul id="menu">
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="engineering.html">Engineering</a></li>
+        <li><a href="index.html#blog">Blogs</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="p-hero">
+    <div class="wrap">
+      <a class="back" href="engineering.html#beyond">&larr; FRC Robotics: BreakerBots</a><br>
+      <span class="eyebrow">2026 &middot; REBUILT &middot; Team Captain, Programming Lead &amp; Drive Coach</span>
+      <h1>Nausicaa</h1>
+      <p class="lead">FRC Team 5104's 2026 robot: a swerve-drive shooter that finds its own position with three Limelight cameras. It competed at the 2026 NorCal State Championship.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- DESCRIPTION -->
+    <section id="description" class="p-section">
+      <h2>Description</h2>
+      <p>In my second season with BreakerBots, I became the team captain, programming lead, and drive coach. The 2026 game, REBUILT, asked robots to collect fuel, score it in a hub, climb the tower, and cross the field over a bump or under a trench. Even with a young team, where only two members had more than two years of robotics experience, we chose to go after all four tasks and keep the climb to L1. Nausicaa advanced to the 2026 NorCal State Championship.</p>
+      <h3>The three-robot system</h3>
+      <p>We built three robots over the season. The first, Alpha Bot, was just a driving chassis, so the programming team could start tuning the swerve drive while the CAD and mechanical teams designed the first complete robot, Tempest. Tempest was a development robot that we tested and learned from but never took to competition. Everything we learned went into the final design, Nausicaa, the third and final iteration and our competition robot.</p>
+      <h3>My role</h3>
+      <p>As team captain, I led BreakerBots through the season, keeping the team organized and moving toward each competition. As programming lead, I directed the programming team and guided the robot's code from early testing to competition. As drive coach, I called match strategy and coordinated with our alliance partners on the field.</p>
+    </section>
+
+    <!-- PHOTOS -->
+    <section id="photos" class="p-section">
+      <h2>Photos</h2>
+      <div class="pair">
+        <figure><img src="images/robotics/nausicaa-match.jpg" alt="Nausicaa on the field during a match"><figcaption>Nausicaa on the field during a match</figcaption></figure>
+        <figure><img src="images/robotics/nausicaa-pit.jpg" alt="Working on Nausicaa in the pits"><figcaption>Getting Nausicaa ready in the pits</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- SPECS -->
+    <section id="specs" class="p-section">
+      <h2>Tech Specs</h2>
+      <p><strong>Frame:</strong> 27.5 &times; 27 in<br><strong>Height:</strong> 21.5 in<br><strong>Weight:</strong> 114.8 lb</p>
+
+      <h3>Drive</h3>
+      <p>An 8-motor swerve drive, with Kraken motors to drive and Falcon motors to steer, and Colson wheels for grip and acceleration. We kept the frame under the maximum size to make inspection easy and leave room for design changes, and added crossbars to mount subsystems and stiffen the chassis.</p>
+
+      <h3>Intake</h3>
+      <p>A nearly full-width intake built for &ldquo;touch it, own it&rdquo; pickup. After our first competition, we sped up the rollers relative to the robot so it pulls fuel in instead of pushing it ahead, added a kickplate to remove a dead spot at the bumper, and switched two rollers to carbon fiber to save weight.</p>
+
+      <h3>Indexer</h3>
+      <p>Moves fuel from the intake to the shooter and splits it into three paths, one for each shooter channel. Its panels are SRPP, with one aluminum plate where a motor mounts.</p>
+
+      <h3>Triple-channel shooter</h3>
+      <p>A fixed shooter with three independent flywheels, each on its own motor, so it can launch several pieces of fuel at once and jams less. The flywheels stay spinning through the match, which cuts power draw by about 20% compared to spinning them up for every shot.</p>
+
+      <h3>Adjustable hood</h3>
+      <p>A herringbone rack-and-pinion hood that the code moves automatically to the right angle for the robot's distance from the hub. The driver can also nudge it up or down to correct for over- or under-shooting.</p>
+
+      <h3>Hopper</h3>
+      <p>Spans the full width of the chassis and extends almost 12 inches out with the intake for extra capacity, while staying low enough to fit under the trench. Aluminum corner brackets and a polycarbonate lid were added between competitions.</p>
+
+      <h3>Vision</h3>
+      <p>Three Limelight 4 cameras on custom 3D-printed mounts give the robot more than 270&deg; of view and track the field's AprilTags to find its position.</p>
+    </section>
+
+    <!-- PROGRAMMING -->
+    <section id="programming" class="p-section">
+      <h2>Programming</h2>
+      <p>We set three goals for the season:</p>
+      <ol>
+        <li>Master the Limelight vision system and use the field's AprilTags for localization.</li>
+        <li>Shoot accurately from anywhere on the field.</li>
+        <li>Build at least three consistent autonomous routines.</li>
+      </ol>
+
+      <h3>Learning to localize</h3>
+      <p>Our first goal was teaching the robot where it is on the field. With three Limelight 4 cameras and a lot of calibration, iteration, and more calibration, we built a vision system the robot could rely on.</p>
+
+      <h3>Shooting from anywhere</h3>
+      <p>Hitting the hub from a given distance takes the right combination of hood angle and flywheel speed. We placed the robot at 10 different distances from the hub, found the correct angle and speed at each one by trial and error, and built an interpolation system that calculates both for any distance in between. Because the robot always knows where it is, our driver can shoot from anywhere instead of being tied to set spots.</p>
+
+      <h3>Autos with minimal field time</h3>
+      <p>Without a dedicated practice field, we dragged field elements onto a makeshift field late at night to test, and relied on careful planning and simulation tools. Thanks to our vision system, the robot followed its paths closely, and our auto that goes into the neutral zone to collect fuel and comes back through the trench to shoot worked consistently on both sides of the field.</p>
+
+      <h3>Simple controls for a rookie driver</h3>
+      <p>We combined aiming and shooting into a single sequence on one trigger, so the drive team could focus on driving and strategy.</p>
+
+      <h3>Shooting through defense</h3>
+      <p>At our first competition, defending robots could bump us off target mid-shot. We made the aim-and-shoot command run continuously, so whenever the robot gets knocked off course, it automatically pauses shooting to save fuel, realigns with the hub, updates the hood angle and flywheel speed for its new position, and resumes shooting as soon as it's lined up. Now we can take hits and keep scoring.</p>
+    </section>
+
+    <!-- MY WORK -->
+    <section id="my-code" class="p-section">
+      <h2>Programming Work</h2>
+      <p>Some of the pieces I worked on this season:</p>
+      <ul>
+        <li><strong>Shooter:</strong> velocity control and PID tuning for the flywheels, plus calibrating the hood's angle.</li>
+        <li><strong>Intake:</strong> tuning the pivot's motion profile, and a &ldquo;feed jiggle&rdquo; that rocks the intake to keep balls moving into the feeder.</li>
+        <li><strong>Vision:</strong> setting up the three Limelights with their mounting positions, and tuning how much the robot trusts each reading.</li>
+        <li><strong>Auto-align:</strong> preset shooting spots the robot can drive to while the flywheels spin up, plus a fix for the mirrored red-alliance field.</li>
+        <li><strong>Autos and tuning:</strong> early &ldquo;Shoot 8&rdquo; autonomous routines in PathPlanner, the climber's homing, and current limits to prevent brownouts.</li>
+      </ul>
+    </section>
+
+    <!-- HIGHLIGHTS -->
+    <section id="thoughts" class="p-section">
+      <h2>Highlights</h2>
+      <div class="callout">
+        <p>Nausicaa advanced to the <strong>2026 NorCal State Championship</strong>, and our team earned the <strong>Industrial Design Award</strong> in 2026.</p>
+      </div>
+      <div class="pager">
+        <a class="btn" href="leviathan.html">&larr; Previous: Leviathan</a>
+        <a class="btn" href="engineering.html#beyond">FRC Robotics &rarr;</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>Isaac Lynch, 2026</span>
+      <span><a href="index.html#about">About</a><a href="engineering.html">Engineering</a><a href="index.html#blog">Blogs</a></span>
+    </div>
+  </footer>
+
+</body>
+</html>
